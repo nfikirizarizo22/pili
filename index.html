@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUKARWEGO PILI Djasmine - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5CF6',
+                        secondary: '#EC4899',
+                        accent: '#F59E0B',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        'serif': ['Georgia', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .hero-animation {
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .section-animation.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .profile-image {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            background-size: cover;
+            position: relative;
+        }
+        
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .profile-image::after {
+            content: '👩‍🎓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .dark-mode-bg {
+                background-color: #111827;
+            }
+            .dark-mode-card {
+                background-color: #1F2937;
+                border-color: #374151;
+            }
+            .dark-mode-text {
+                color: #F9FAFB;
+            }
+            .dark-mode-text-secondary {
+                color: #D1D5DB;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-xl font-bold gradient-bg bg-clip-text text-transparent">
+                    MUKARWEGO PILI Djasmine
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">About</a>
+                    <a href="#education" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Education</a>
+                    <a href="#activities" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Activities</a>
+                    <a href="#skills" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Skills</a>
+                    <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700 dark:text-gray-300">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700 dark:text-gray-300">Home</a>
+                <a href="#about" class="block py-2 text-gray-700 dark:text-gray-300">About</a>
+                <a href="#education" class="block py-2 text-gray-700 dark:text-gray-300">Education</a>
+                <a href="#activities" class="block py-2 text-gray-700 dark:text-gray-300">Activities</a>
+                <a href="#skills" class="block py-2 text-gray-700 dark:text-gray-300">Skills</a>
+                <a href="#contact" class="block py-2 text-gray-700 dark:text-gray-300">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center gradient-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center text-white hero-animation">
+                <!-- Profile Image Placeholder -->
+                <div class="profile-image w-40 h-40 rounded-full mx-auto mb-8 shadow-2xl"></div>
+                
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    MUKARWEGO PILI <span class="text-yellow-300">Djasmine</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-6 opacity-90">
+                    Mathematics, Computer Science & Economics Student
+                </p>
+                <p class="text-lg mb-8 opacity-80 max-w-2xl mx-auto">
+                    Leader • Scholar • Innovator • Changemaker
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#about" class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                        Learn More
+                    </a>
+                    <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transition-colors">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-animation">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+                    About <span class="gradient-bg bg-clip-text text-transparent">Me</span>
+                </h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4 text-gray-900 dark:text-white">Hello, I'm Djasmine!</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                            I am a passionate and driven student from Huye, Southern Province, Rwanda, currently pursuing Mathematics, Computer Science, and Economics (MCE) at Liquidnet Family High School in Agahozo Shalom Youth Village (ASYV).
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                            As an Isomo Circles Scholar, I am committed to excellence in academics while actively engaging in leadership roles and community service. I believe in the power of education, leadership, and creative expression to transform communities and create positive change.
+                        </p>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Through my diverse experiences in sports, arts, and advocacy, I strive to be a role model for young women and contribute to building a more equitable and empowered society.
+                        </p>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+                            <h4 class="font-semibold text-primary mb-2">Location</h4>
+                            <p class="text-gray-600 dark:text-gray-300">Huye, Southern Province, Rwanda</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+                            <h4 class="font-semibold text-primary mb-2">Institution</h4>
+                            <p class="text-gray-600 dark:text-gray-300">Liquidnet Family High School, ASYV</p>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+                            <h4 class="font-semibold text-primary mb-2">Scholarship</h4>
+                            <p class="text-gray-600 dark:text-gray-300">Isomo Circles Scholar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-animation">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+                    <span class="gradient-bg bg-clip-text text-transparent">Education</span>
+                </h2>
+                <div class="max-w-3xl mx-auto">
+                    <div class="bg-white dark:bg-gray-900 rounded-lg shadow-lg p-8 card-hover">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-graduation-cap text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">MCE Program</h3>
+                                <p class="text-gray-600 dark:text-gray-300">Mathematics, Computer Science & Economics</p>
+                            </div>
+                        </div>
+                        <div class="ml-16">
+                            <h4 class="font-semibold text-primary mb-2">Liquidnet Family High School</h4>
+                            <p class="text-gray-600 dark:text-gray-300 mb-3">Agahozo Shalom Youth Village (ASYV)</p>
+                            <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                                Pursuing an interdisciplinary education that combines mathematical reasoning, computational thinking, and economic analysis. This comprehensive program prepares me for leadership roles in technology, finance, and social innovation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities & Leadership Section -->
+    <section id="activities" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-animation">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+                    Leadership & <span class="gradient-bg bg-clip-text text-transparent">Activities</span>
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Sports Leadership -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 card-hover">
+                        <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-basketball-ball text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Basketball Captain</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">ASYV Girls Basketball Club</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            Leading the girls' basketball team, fostering teamwork, discipline, and athletic excellence while promoting women's sports participation.
+                        </p>
+                    </div>
+
+                    <!-- Advocacy Leadership -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 card-hover">
+                        <div class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-venus text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Girl Up President</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">Girls' Empowerment Organization</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            Advocating for girls' rights and empowerment, organizing initiatives to support girls' education and leadership development.
+                        </p>
+                    </div>
+
+                    <!-- International Relations -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 card-hover">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-globe text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">MUN Delegator</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">Model United Nations</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            Representing countries in international diplomacy simulations, developing negotiation and public speaking skills.
+                        </p>
+                    </div>
+
+                    <!-- Cultural Engagement -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 card-hover">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-language text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Francophonie Member</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">French-speaking Community</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            Active participation in French language and cultural activities, promoting multilingual communication and cultural exchange.
+                        </p>
+                    </div>
+
+                    <!-- Creative Arts -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 card-hover">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-theater-masks text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Theater & Dance</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">Creative Arts Performance</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            Engaging in theater productions and modern dance performances, expressing creativity and cultural storytelling.
+                        </p>
+                    </div>
+
+                    <!-- Public Speaking -->
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 card-hover">
+                        <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center mb-4">
+                            <i class="fas fa-microphone text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Public Speaker</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-3">Communication & Advocacy</p>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">
+                            Delivering impactful speeches and presentations on various topics, inspiring and educating audiences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-animation">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+                    Skills & <span class="gradient-bg bg-clip-text text-transparent">Talents</span>
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calculator text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Mathematics</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Advanced mathematical reasoning and problem-solving</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-laptop-code text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Computer Science</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Programming and computational thinking</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Economics</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Economic analysis and financial literacy</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-cut text-white text-2xl"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Hair Styling</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm">Creative hair design and styling expertise</p>
+                    </div>
+                </div>
+                
+                <!-- Additional Skills -->
+                <div class="mt-12 text-center">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-900 dark:text-white">Core Competencies</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">Leadership</span>
+                        <span class="bg-secondary/10 text-secondary px-4 py-2 rounded-full text-sm font-medium">Public Speaking</span>
+                        <span class="bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium">Team Management</span>
+                        <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium">Cultural Awareness</span>
+                        <span class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium">Diplomacy</span>
+                        <span class="bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium">Creative Expression</span>
+                        <span class="bg-pink-100 text-pink-700 px-4 py-2 rounded-full text-sm font-medium">Women's Advocacy</span>
+                        <span class="bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-medium">Athletic Leadership</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="section-animation text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8">
+                    Let's <span class="text-yellow-300">Connect</span>
+                </h2>
+                <p class="text-xl mb-12 opacity-90 max-w-2xl mx-auto">
+                    I'm always open to new opportunities, collaborations, and meaningful conversations. 
+                    Let's work together to create positive change!
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Location</h3>
+                        <p class="opacity-80">Huye, Southern Province, Rwanda</p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-school text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Institution</h3>
+                        <p class="opacity-80">Liquidnet Family High School, ASYV</p>
+                    </div>
+                    
+                    <div class="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
+                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-award text-white text-xl"></i>
+                        </div>
+                        <h3 class="font-semibold mb-2">Scholar</h3>
+                        <p class="opacity-80">Isomo Circles Scholar</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 rounded-lg p-8 backdrop-blur-sm max-w-md mx-auto">
+                    <h3 class="text-xl font-semibold mb-6">Get in Touch</h3>
+                    <p class="opacity-80 mb-6">
+                        Interested in collaboration, mentorship, or just want to connect? 
+                        I'd love to hear from you!
+                    </p>
+                    <button class="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                        Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4 text-xl font-semibold">MUKARWEGO PILI Djasmine</p>
+            <p class="text-gray-400 mb-4">Empowering Communities Through Leadership & Innovation</p>
+            <p class="text-gray-500 text-sm">© 2024 MUKARWEGO PILI Djasmine. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections with animation
+        document.querySelectorAll('.section-animation').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white/95', 'dark:bg-gray-900/95');
+                navbar.classList.remove('bg-white/90', 'dark:bg-gray-900/90');
+            } else {
+                navbar.classList.add('bg-white/90', 'dark:bg-gray-900/90');
+                navbar.classList.remove('bg-white/95', 'dark:bg-gray-900/95');
+            }
+        });
+    </script>
+</body>
+</html>
